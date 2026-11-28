@@ -1,0 +1,240 @@
+% !TEX program = lualatex
+% MIC.tex: Manual de Identidad Corporativa del Consejo de Estudiantes de la
+% Facultad de Ciencias. Versión preliminar. Usa el estilo de documentos del
+% repositorio (../documentos/estilo-consejo.tex), así que el propio manual es
+% una muestra de lo que describe.
+\documentclass[a4paper,11pt]{article}
+
+\newcommand{\titulo}{Manual de Identidad Corporativa (versión preliminar)}
+\newcommand{\autor}{Consejo de Estudiantes de la Facultad de Ciencias}
+\newcommand{\piedepagina}{Manual de Identidad · versión preliminar 0.1}
+
+\input{../documentos/estilo-consejo}
+\renewcommand{\logodoc}{../documentos/logo_consejo.pdf}
+\renewcommand{\sellodoc}{../documentos/sello_ciencias_agua.pdf}
+\usepackage{needspace}
+\usepackage[colorlinks, allcolors=azulconsejo]{hyperref}
+\hypersetup{pdftitle={\titulo}, pdfauthor={\autor}, pdflang={es-ES},
+  pdfstartview={}, pdfpagemode=UseNone}
+
+% Muestra de color: \muestra{color}{nombre}{HEX}{RGB}{uso}
+\newcommand{\muestra}[5]{%
+  \begin{minipage}[t]{0.31\linewidth}
+  {\color{#1}\rule{\linewidth}{14mm}}\par\vspace{3pt}
+  {\bfseries #2}\par{\small\ttfamily #3\par RGB #4\par}\vspace{2pt}{\small #5\par}
+  \end{minipage}}
+\newcommand{\archivo}[1]{\texttt{#1}}
+
+\begin{document}
+\sloppy
+
+\cabecera{Consejo de Estudiantes · Facultad de Ciencias}{Manual de Identidad Corporativa}{Versión preliminar 0.1 · 28 de noviembre de 2026}
+
+\begin{recuadronota}
+\textbf{\color{azulconsejo}Qué es este documento.} Las normas visuales y de estilo del Consejo: nombre, logo, colores, tipografía y cómo se maquetan los documentos, los correos y las herramientas web. Es una versión preliminar aprobada por la Secretaría para unificar lo que ya se hace; la Comisión Permanente la revisará antes de darla por definitiva. Las secciones marcadas como \emph{pendiente} aún no tienen norma.
+
+Fuente: \archivo{identidad/MIC.tex} del repositorio \url{https://github.com/cienzdel/plantillas-latex}. Las plantillas del mismo repositorio ya aplican estas normas: si se cambia una norma, se cambian a la vez el manual y las plantillas.
+\end{recuadronota}
+
+% =====================================================================
+\section{1. Nombre}
+
+\begin{itemize}
+  \item \textbf{Completo:} Consejo de Estudiantes de la Facultad de Ciencias (con «Universidad de Zaragoza» cuando el contexto lo pida).
+  \item \textbf{Abreviado:} el Consejo; el Consejo de Estudiantes.
+  \item \textbf{Nunca «Delegación».} Desde el curso 2026-2027 el órgano es el Consejo de Estudiantes, aunque por costumbre se siga diciendo «Delegación» en conversaciones. En documentos, correos, redes y web se usa siempre «Consejo» (también «el despacho del Consejo»). Las cuentas que aún dicen «Delegación» (p.\,ej., Instagram \archivo{@delecienciasuz}) están pendientes de cambiar.
+  \item \textbf{Órganos internos:} el Pleno, la Comisión Permanente (o la Permanente), la Presidencia, la Secretaría\ldots, con mayúscula inicial.
+  \item \textbf{Contacto:} \archivo{cienzdel@unizar.es} · \url{https://cienzdel.unizar.es}.
+\end{itemize}
+
+% =====================================================================
+\section{2. Logo}
+
+El logo es el que fija el Anexo del Reglamento del Consejo («G», noviembre de 2026). Los maestros y todas las versiones generadas están en la carpeta \archivo{Logo/} del Consejo (ver su \archivo{LEEME.md}); se regeneran con \archivo{generar\_logos.py} y no se editan a mano.
+
+\vspace{4pt}
+\noindent
+\begin{minipage}[c]{0.32\linewidth}\centering
+\includegraphics[width=0.9\linewidth]{img/logo_consejo.pdf}\par\small Completo, color (por defecto)
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}\centering
+\includegraphics[width=0.9\linewidth]{img/logo_consejo_fondo_azul.pdf}\par\small Sobre azul
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}\centering
+\includegraphics[width=0.9\linewidth]{img/logo_consejo_fondo_oscuro.pdf}\par\small Sobre fondo oscuro
+\end{minipage}
+
+\vspace{8pt}
+\noindent
+\begin{minipage}[c]{0.32\linewidth}\centering
+\includegraphics[width=0.9\linewidth]{img/logo_consejo_azul.pdf}\par\small Una tinta, azul
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}\centering
+\includegraphics[width=0.9\linewidth]{img/logo_consejo_negro.pdf}\par\small Una tinta, negro
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}\centering
+\includegraphics[height=17mm]{img/logo_consejo_mini.pdf}\par\small Reducido (mini): perfiles, favicon, poco espacio
+\end{minipage}
+
+\subsection{Qué versión usar}
+\begin{itemize}
+  \item \textbf{Documentos e impresión:} \archivo{completo/pdf/logo\_consejo.pdf}; si falta sitio, el reducido.
+  \item \textbf{Web, Word, presentaciones:} \archivo{completo/png} o \archivo{completo/svg}.
+  \item \textbf{Fondos azules u oscuros:} versiones \archivo{\_blanco} o \archivo{\_fondo\_azul} / \archivo{\_fondo\_oscuro}.
+  \item \textbf{Una tinta} (sellos, grabados, serigrafía de una tinta): \archivo{\_azul} o \archivo{\_negro}.
+  \item \textbf{Foto de perfil} (Gmail, Instagram, WhatsApp, GitHub): \archivo{perfil/}\allowbreak\archivo{perfil\_completo\_fondo\_azul\_cuadrado.png}.
+  \item \textbf{Merchandising:} el símbolo rojo («el infinito») puede usarse solo, en cualquier color, como en el kit del concurso de sudaderas.
+\end{itemize}
+
+\subsection{Área de respeto y tamaño mínimo}
+\noindent\begin{minipage}[c]{0.5\linewidth}
+\includegraphics[width=\linewidth]{img/area_respeto.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\begin{itemize}
+  \item Unidad $x$ = diámetro del electrón.
+  \item Área de respeto: $1x$ libre alrededor del logo.
+  \item Tamaño mínimo: 30 mm de ancho impreso, 170 px en pantalla. Por debajo, el reducido.
+\end{itemize}
+\end{minipage}
+
+\subsection{Usos incorrectos}
+No se deforma (siempre proporcional), no se cambian sus colores fuera de las versiones de arriba, no se le añaden sombras, contornos ni efectos, no se rota y no se pone sobre fondos o fotos con poco contraste.
+
+% =====================================================================
+\section{3. Color}
+
+\noindent
+\muestra{azulconsejo}{Azul Consejo}{\#122562}{18, 37, 98}{Color corporativo: logo, títulos, secciones, enlaces, dirección y herramientas web.}\hfill
+\muestra{rojoconsejo}{Rojo Consejo}{\#EE2722}{238, 39, 34}{Símbolo del logo. En documentos, solo acentos y avisos; nunca texto corrido.}\hfill
+\muestra{black!93}{Fondo oscuro}{\#111111}{17, 17, 17}{Fondo del logo en versión oscura.}
+
+\vspace{8pt}
+\begin{itemize}
+  \item \textbf{Tintes del azul:} 80\,\% (antetítulos), 50\,\% (líneas y bordes), 4\,\% (fondo de las notas); en web, \archivo{\#e9edf7} como azul claro.
+  \item \textbf{Tinte del rojo:} 7\,\% para el fondo de los avisos.
+  \item \textbf{Texto:} negro; gris oscuro para subsecciones y pies.
+  \item El azul Pantone 653 (\archivo{\#223D71}) es el de la Universidad: solo aparece en los logos de la Universidad (p.\,ej., en las firmas), no en los elementos propios del Consejo.
+\end{itemize}
+
+% =====================================================================
+\section{4. Tipografía}
+
+\begin{itemize}
+  \item \textbf{Myriad Pro}, la del Manual de la Universidad, en todos los documentos. Es de pago y no se distribuye: cada cual pone sus archivos en \archivo{fonts/}. Si no está, las plantillas usan \textbf{Source Sans} (su pariente libre) y, en último caso, Helvetica.
+  \item \textbf{Web:} la tipografía del sistema (o la de la plantilla de la Universidad en Drupal).
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Elemento & Tamaño & Estilo \\
+\midrule
+Antetítulo & 10,5 pt & mayúsculas, azul 80\,\% \\
+Título & 20 pt & negrita, azul \\
+Sección & 16 pt & negrita, azul, sin número \\
+Subsección & 13 pt & negrita, gris oscuro \\
+Cuerpo & 11 pt & regular, negro \\
+Recuadros, tablas largas & 10 pt & regular \\
+Pie de página, dirección & 8 / 6,5 pt & gris / azul \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{5. Documentos}
+
+\subsection{Página}
+Todas las plantillas comparten la página «oficio» del Manual de identidad de la Universidad (págs. 60 y 82), adaptada al Consejo: logo de 60 mm a 25 mm del borde superior y 10 mm del izquierdo; dirección del Consejo a 15 mm de los bordes en el margen inferior izquierdo; sello de la Facultad de Ciencias en fondo de agua (los 2/3 superiores izquierdos, al 10\,\%) en el margen inferior derecho; márgenes de 25 mm a los lados, 58 mm arriba y 35 mm abajo. Sin el complemento «unizar.es».
+
+\subsection{Familias de plantillas}
+\begin{itemize}
+  \item \textbf{\archivo{actas/} (\archivo{acta-consejo.sty})}: acta de Pleno, acta de la Comisión Permanente, convocatoria, resolución y certificado. El acta de Pleno es formal: sin título ni resumen, con la asistencia en una columna a la izquierda. El acta de la Permanente es un acta-resumen: lleva la cabecera estándar y un bloque de puntos clave.
+  \item \textbf{\archivo{documentos/} (\archivo{estilo-consejo.tex})}: propuestas, informes, bases, guías y avisos.
+  \item \textbf{\archivo{herramientas/texdiff.py}}: documento de cambios entre dos versiones de un \archivo{.tex} (vista dividida, con lo suprimido en rojo y lo añadido en verde).
+\end{itemize}
+
+\subsection{Cabecera estándar}
+Antetítulo con el tipo de documento o el destinatario, título en una o dos líneas, fecha o estado y una línea azul: \verb|\cabecera{Antetítulo}{Título}{Fecha}|. Las secciones van sin numerar (salvo textos normativos, que se numeran por artículos).
+
+\begin{recuadronota}
+\cabecera{Propuesta del Consejo de Estudiantes}{Gestión y acceso al despacho\\ del Consejo de Estudiantes}{Aprobada por la Comisión Permanente el 27 de noviembre de 2026}
+\end{recuadronota}
+
+\subsection{Recuadros}
+Tres tipos, siempre con estos colores y este uso:
+
+\begin{recuadronota}
+\textbf{\color{azulconsejo}Nota} (\verb|recuadronota|). Explicaciones para quien lee: contexto, opciones, el porqué de una decisión.
+\end{recuadronota}
+
+\begin{recuadroaviso}
+{\color{rojoconsejo}\bfseries Aviso} (\verb|recuadroaviso|)\par
+Lo que no se puede pasar por alto: a quién se entrega una llave, un plazo improrrogable.
+\end{recuadroaviso}
+
+\begin{recuadroaclaracion}
+\textbf{Aclaración} (\verb|recuadroaclaracion|). Aclaraciones de Secretaría o contexto normativo, separadas del texto del acuerdo.
+\end{recuadroaclaracion}
+
+\subsection{Marca BORRADOR}
+Mientras un documento no es definitivo lleva la marca BORRADOR \textbf{encima} del texto (nunca de fondo), centrada en la página, en azul y semitransparente (7\,\%) para que se lea todo. Se activa con \verb|\borradortrue| y se quita en la versión que se firma o se publica.
+
+\subsection{Firma}
+\begin{itemize}
+  \item Fórmula por defecto: «\ldots se firma \fechafirma» (\verb|\fechafirma|); en las actas, «así lo firmo \fechafirma, doy fe».
+  \item Bloque de firma centrado, con hueco para la firma digital, el \textbf{nombre en negrita} y el cargo debajo.
+  \item El PDF que se firma no lleva acciones (sin \archivo{/OpenAction} ni JavaScript): con \archivo{hyperref}, \verb|pdfstartview={}| y \verb|pdfpagemode=UseNone|.
+  \item Nunca se publica un documento con DNI, correos de NIP u otros datos personales.
+\end{itemize}
+
+\subsection{Estilo del texto}
+\begin{itemize}
+  \item Comillas latinas «\ldots»; dentro de otras, “\ldots”.
+  \item Fechas en texto («27 de noviembre de 2026»), horas en 24 h («13:50»), dinero con espacio («150 €»), porcentajes con espacio fino («46\,\%»).
+  \item Personas en actas: D./Dña. + nombre y primer apellido; en listas, nombre completo sin tratamiento.
+  \item Tablas con líneas horizontales finas (\archivo{booktabs}), sin líneas verticales.
+\end{itemize}
+
+\subsection{Nombres de archivo}
+\archivo{AAAA-MM-DD\_Tipo\_Descripción.pdf}, p.\,ej. \archivo{2026-11-27\_Acta\_Permanente.pdf}. Para cambiar un PDF ya compartido se sube como nueva versión del mismo archivo en el Drive, de modo que el enlace no cambie.
+
+% =====================================================================
+\Needspace{10\baselineskip}
+\section{6. Correo y web}
+
+\subsection{Correo}
+\begin{itemize}
+  \item \textbf{Firmas:} se crean con el generador \url{https://cienzdel.github.io/firma}. En el Gmail del Consejo están como imágenes PNG (a triple resolución, subidas a una carpeta del Drive e insertadas con el tamaño «Pequeña»), con el nombre «número. Cargo (nombre)», p.\,ej. «0. Presidencia (David)». Los PNG publicados de los logos de las firmas (\archivo{\_v1}) no se cambian nunca: si cambia un logo, se crea una versión nueva.
+  \item \textbf{Borradores de correo:} sin firma escrita a mano; la añade el gestor de correo.
+\end{itemize}
+
+\subsection{Web}
+\begin{itemize}
+  \item \textbf{cienzdel.unizar.es} (Drupal) usa la plantilla de la Universidad: sus colores y tipografía no se tocan; el Consejo aporta el logo (cabecera e imágenes) y los contenidos.
+  \item \textbf{Herramientas en GitHub Pages} (firma, correo, eventos): azul \archivo{\#122562} (variable \archivo{--azul}), azul claro \archivo{\#e9edf7} y el logo del Consejo en la cabecera.
+  \item \textbf{Iconos:} el favicon y los iconos de \archivo{Logo/favicon/}.
+\end{itemize}
+
+% =====================================================================
+\section{7. Pendiente}
+\begin{itemize}
+  \item \textbf{Carteles:} plantilla común (el del boletín diario es la referencia, aún con el azul anterior).
+  \item \textbf{Redes:} plantillas de publicaciones e historias de Instagram, nombre de la cuenta, portada de la comunidad de WhatsApp.
+  \item \textbf{Merchandising y presentaciones}.
+  \item Aprobación por la Comisión Permanente.
+\end{itemize}
+
+% =====================================================================
+\clearpage
+\section{Anexo. Muestras}
+\noindent
+\begin{minipage}[t]{0.48\linewidth}\centering
+\fbox{\includegraphics[width=0.95\linewidth,page=1]{../actas/acta-permanente.pdf}}\par\small Acta de la Comisión Permanente
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\centering
+\fbox{\includegraphics[width=0.95\linewidth,page=1]{../documentos/documento.pdf}}\par\small Documento
+\end{minipage}
+
+\end{document}
