@@ -31,7 +31,7 @@
 \cabecera{Consejo de Estudiantes · Facultad de Ciencias}{Manual de Identidad Corporativa}{Versión preliminar 0.1 · 28 de noviembre de 2026}
 
 \begin{recuadronota}
-\textbf{\color{azulconsejo}Qué es este documento.} Las normas visuales y de estilo del Consejo: nombre, logo, colores, tipografía y cómo se maquetan los documentos, los correos y las herramientas web. Es una versión preliminar aprobada por la Secretaría para unificar lo que ya se hace; la Comisión Permanente la revisará antes de darla por definitiva. Las secciones marcadas como \emph{pendiente} aún no tienen norma.
+\textbf{\color{azulconsejo}Qué es este documento.} Las normas visuales y de estilo del Consejo: nombre, logo, colores, tipografía y cómo se maquetan los documentos, los correos y las herramientas web. Es una guía interna, en versión preliminar, que recoge y unifica lo que ya se hace, y se irá completando. Lo que está en «Pendiente» aún no tiene norma.
 
 Fuente: \archivo{identidad/MIC.tex} del repositorio \url{https://github.com/cienzdel/plantillas-latex}. Las plantillas del mismo repositorio ya aplican estas normas: si se cambia una norma, se cambian a la vez el manual y las plantillas.
 \end{recuadronota}
@@ -50,7 +50,7 @@ Fuente: \archivo{identidad/MIC.tex} del repositorio \url{https://github.com/cien
 % =====================================================================
 \section{2. Logo}
 
-El logo es el que fija el Anexo del Reglamento del Consejo («G», noviembre de 2026). Los maestros y todas las versiones generadas están en la carpeta \archivo{Logo/} del Consejo (ver su \archivo{LEEME.md}); se regeneran con \archivo{generar\_logos.py} y no se editan a mano.
+El logo es el que fija el Anexo del Reglamento del Consejo (logo definitivo, de noviembre de 2026). Los maestros y todas las versiones generadas están en la carpeta \archivo{Logo/} del Consejo (ver su \archivo{LEEME.md}); se regeneran con \archivo{generar\_logos.py} y no se editan a mano.
 
 \vspace{4pt}
 \noindent
@@ -111,8 +111,8 @@ No se deforma (siempre proporcional), no se cambian sus colores fuera de las ver
 
 \vspace{8pt}
 \begin{itemize}
-  \item \textbf{Tintes del azul:} 80\,\% (antetítulos), 50\,\% (líneas y bordes), 4\,\% (fondo de las notas); en web, \archivo{\#e9edf7} como azul claro.
-  \item \textbf{Tinte del rojo:} 7\,\% para el fondo de los avisos.
+  \item \textbf{Tintes del azul:} 80\% (antetítulos), 50\% (líneas y bordes), 4\% (fondo de las notas); en web, \archivo{\#e9edf7} como azul claro.
+  \item \textbf{Tinte del rojo:} 7\% para el fondo de los avisos.
   \item \textbf{Texto:} negro; gris oscuro para subsecciones y pies.
   \item El azul Pantone 653 (\archivo{\#223D71}) es el de la Universidad: solo aparece en los logos de la Universidad (p.\,ej., en las firmas), no en los elementos propios del Consejo.
 \end{itemize}
@@ -131,7 +131,7 @@ No se deforma (siempre proporcional), no se cambian sus colores fuera de las ver
 \toprule
 Elemento & Tamaño & Estilo \\
 \midrule
-Antetítulo & 10,5 pt & mayúsculas, azul 80\,\% \\
+Antetítulo & 10,5 pt & mayúsculas, azul 80\% \\
 Título & 20 pt & negrita, azul \\
 Sección & 16 pt & negrita, azul, sin número \\
 Subsección & 13 pt & negrita, gris oscuro \\
@@ -146,7 +146,7 @@ Pie de página, dirección & 8 / 6,5 pt & gris / azul \\
 \section{5. Documentos}
 
 \subsection{Página}
-Todas las plantillas comparten la página «oficio» del Manual de identidad de la Universidad (págs. 60 y 82), adaptada al Consejo: logo de 60 mm a 25 mm del borde superior y 10 mm del izquierdo; dirección del Consejo a 15 mm de los bordes en el margen inferior izquierdo; sello de la Facultad de Ciencias en fondo de agua (los 2/3 superiores izquierdos, al 10\,\%) en el margen inferior derecho; márgenes de 25 mm a los lados, 58 mm arriba y 35 mm abajo. Sin el complemento «unizar.es».
+Todas las plantillas comparten la página «oficio» del Manual de identidad de la Universidad (págs. 60 y 82), adaptada al Consejo: logo de 60 mm a 25 mm del borde superior y 10 mm del izquierdo; dirección del Consejo a 15 mm de los bordes en el margen inferior izquierdo; sello de la Facultad de Ciencias en fondo de agua (los 2/3 superiores izquierdos, al 10\%) en el margen inferior derecho; márgenes de 25 mm a los lados, 58 mm arriba y 35 mm abajo. Sin el complemento «unizar.es».
 
 \subsection{Familias de plantillas}
 \begin{itemize}
@@ -179,22 +179,32 @@ Lo que no se puede pasar por alto: a quién se entrega una llave, un plazo impro
 \end{recuadroaclaracion}
 
 \subsection{Marca BORRADOR}
-Mientras un documento no es definitivo lleva la marca BORRADOR \textbf{encima} del texto (nunca de fondo), centrada en la página, en azul y semitransparente (7\,\%) para que se lea todo. Se activa con \verb|\borradortrue| y se quita en la versión que se firma o se publica.
+Mientras un documento no es definitivo lleva la marca BORRADOR \textbf{encima} del texto (nunca de fondo), centrada en la página, en azul y semitransparente (7\%) para que se lea todo. Se activa con \verb|\borradortrue| y se quita en la versión que se firma o se publica.
 
 \subsection{Firma}
 \begin{itemize}
   \item Fórmula por defecto: «\ldots se firma \fechafirma» (\verb|\fechafirma|); en las actas, «así lo firmo \fechafirma, doy fe».
   \item Bloque de firma centrado, con hueco para la firma digital, el \textbf{nombre en negrita} y el cargo debajo.
   \item El PDF que se firma no lleva acciones (sin \archivo{/OpenAction} ni JavaScript): con \archivo{hyperref}, \verb|pdfstartview={}| y \verb|pdfpagemode=UseNone|.
-  \item Nunca se publica un documento con DNI, correos de NIP u otros datos personales.
+  \item Lo que se publica no lleva datos personales innecesarios: correos de NIP, DNI de otras personas, respuestas de encuestas. Que un documento firmado electrónicamente (p.\,ej., por la Secretaría) lleve en su certificado los datos de quien firma es normal y no impide publicarlo.
 \end{itemize}
 
 \subsection{Estilo del texto}
 \begin{itemize}
   \item Comillas latinas «\ldots»; dentro de otras, “\ldots”.
-  \item Fechas en texto («27 de noviembre de 2026»), horas en 24 h («13:50»), dinero con espacio («150 €»), porcentajes con espacio fino («46\,\%»).
+  \item Fechas en texto («27 de noviembre de 2026»), horas en 24 h («13:50»), dinero con espacio («150 €»), porcentajes sin espacio («46\%»).
   \item Personas en actas: D./Dña. + nombre y primer apellido; en listas, nombre completo sin tratamiento.
   \item Tablas con líneas horizontales finas (\archivo{booktabs}), sin líneas verticales.
+\end{itemize}
+
+\subsection{Lenguaje inclusivo}
+Se sigue la línea de las recomendaciones de la CRUE para un uso igualitario del lenguaje en las universidades, sin recursos que dificulten la lectura (ni @, ni x, ni barras):
+\begin{itemize}
+  \item \textbf{Colectivos y cargos en vez de masculinos genéricos:} el estudiantado, el profesorado, la representación estudiantil, las personas asistentes; la Presidencia, la Secretaría, la Delegación de curso, en vez de «el presidente», «el secretario» o «los delegados».
+  \item \textbf{Fórmulas sin género:} «quien», «quienes», «cualquier persona», «se recomienda» en lugar de «el interesado», «los alumnos que»\ldots
+  \item \textbf{Desdoblamientos} («delegadas y delegados») solo cuando no haya alternativa natural, y sin repetirlos en cada frase.
+  \item \textbf{Tratamientos:} D. y Dña. (la RAE admite también D.\textsuperscript{a}). No hay una abreviatura neutra recogida por la RAE ni asentada en el uso institucional (formas como «Doñe» no lo están). Si una persona no se identifica con «don» ni con «doña», o no se sabe, se escribe su nombre y apellido sin tratamiento («interviene Alex Martín»).
+  \item \textbf{Firmas y cargos de una persona concreta:} con el género que use esa persona («Secretario», «Secretaria»); si no se sabe o no se identifica con ninguno, el cargo como órgano («Secretaría del Consejo»).
 \end{itemize}
 
 \subsection{Nombres de archivo}
@@ -218,12 +228,23 @@ Mientras un documento no es definitivo lleva la marca BORRADOR \textbf{encima} d
 \end{itemize}
 
 % =====================================================================
-\section{7. Pendiente}
+\Needspace{12\baselineskip}
+\section{7. Carteles}
+El modelo es el cartel «Adiós al boletín diario» (\archivo{Cienzdel/Boletin/boletin\_poster.tex}, LuaLaTeX). Un cartel es una sola hoja A4 pensada también para pasarse como imagen por WhatsApp:
 \begin{itemize}
-  \item \textbf{Carteles:} plantilla común (el del boletín diario es la referencia, aún con el azul anterior).
+  \item \textbf{Cabecera:} logo completo arriba a la izquierda; a la derecha, el título muy grande en negrita azul y una entradilla en gris; debajo, una línea roja fina.
+  \item \textbf{Cajas:} fondo blanco, borde azul claro y esquinas redondeadas; la caja principal, con borde azul y una franja roja a la izquierda. Un caso especial o un problema frecuente puede ir en una caja ámbar (\archivo{\#FFF1D6} con texto \archivo{\#8A5A00}).
+  \item \textbf{Pasos numerados} con el número en blanco sobre un recuadro azul; menús y botones entre comillas y en negrita, separados por \textcolor{rojoconsejo}{\textbf{›}}; lo que hay que escribir, en monoespaciada sobre azul claro.
+  \item \textbf{Iconos} de Font Awesome en los títulos de las cajas y un \textbf{código QR} a la página de la web con la explicación completa.
+  \item \textbf{Pie:} línea azul y «Consejo de Estudiantes · Facultad de Ciencias · Universidad de Zaragoza», con el correo, Instagram y la web. Sello de la Facultad en fondo de agua abajo a la derecha.
+  \item \textbf{Salida:} el PDF y un PNG a 200 ppp para mensajería.
+\end{itemize}
+
+% =====================================================================
+\section{8. Pendiente}
+\begin{itemize}
   \item \textbf{Redes:} plantillas de publicaciones e historias de Instagram, nombre de la cuenta, portada de la comunidad de WhatsApp.
   \item \textbf{Merchandising y presentaciones}.
-  \item Aprobación por la Comisión Permanente.
 \end{itemize}
 
 % =====================================================================
@@ -231,10 +252,10 @@ Mientras un documento no es definitivo lleva la marca BORRADOR \textbf{encima} d
 \section{Anexo. Muestras}
 \noindent
 \begin{minipage}[t]{0.48\linewidth}\centering
-\fbox{\includegraphics[width=0.95\linewidth,page=1]{../actas/acta-permanente.pdf}}\par\small Acta de la Comisión Permanente
+\fbox{\includegraphics[width=0.95\linewidth]{img/muestra_acta_permanente.png}}\par\small Acta de la Comisión Permanente
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\linewidth}\centering
-\fbox{\includegraphics[width=0.95\linewidth,page=1]{../documentos/documento.pdf}}\par\small Documento
+\fbox{\includegraphics[width=0.95\linewidth]{img/muestra_documento.png}}\par\small Documento
 \end{minipage}
 
 \end{document}
