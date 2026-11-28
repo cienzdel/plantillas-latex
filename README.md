@@ -10,16 +10,24 @@ fechas inventados.
 | Carpeta | Archivo | Para qué |
 |---|---|---|
 | `actas/` | `acta.tex` | Acta de un pleno, con la asistencia en una columna estrecha a la izquierda |
+| `actas/` | `acta-permanente.tex` | Acta-resumen de la Comisión Permanente: como la de pleno, con la cabecera estándar y los puntos clave |
 | `actas/` | `convocatoria.tex` | Convocatoria de pleno con su orden del día |
 | `actas/` | `resolucion.tex` | Resolución de la Secretaría (p. ej., representantes en comisiones) |
 | `actas/` | `certificado.tex` | Informe favorable de pertenencia y participación, para pedir créditos por el [Acuerdo 2020.23 de la Junta de Facultad](https://ciencias.unizar.es/sites/ciencias/files/users/fmlou/pdf/acuerdosjuntafacultad/2020_23_criterios_reconoc_creditos_activ_repres_report.pdf) |
-| `documentos/` | `documento.tex` | Documento largo (informes, propuestas, comparativas), con secciones y pie de página |
+| `documentos/` | `documento.tex` | Documento (propuestas, informes, bases, guías, avisos), con cabecera estándar, recuadros y pie de página |
+| `identidad/` | `MIC.tex` / `MIC.pdf` | Manual de Identidad Corporativa del Consejo (versión preliminar): nombre, logo, colores, tipografía, documentos, correo y web |
+| `herramientas/` | `texdiff.py` | Documento de cambios entre dos versiones de un `.tex` (vista dividida, lo suprimido y lo añadido resaltados) |
 
 Las cuatro plantillas de `actas/` comparten `acta-consejo.sty` (maquetación,
 marca «BORRADOR», bloque de firma) y `config.tex`. La de `documentos/` usa
 `estilo-consejo.tex`. Las dos familias tienen la misma página.
 
 ## Identidad corporativa
+
+Las normas completas están en el [Manual de Identidad Corporativa](identidad/MIC.pdf)
+(versión preliminar). Si cambias una norma, cambia a la vez el manual y las
+plantillas: `acta-consejo.sty` y `estilo-consejo.tex` comparten el bloque
+«Identidad (MIC)» (colores, `\cabecera`, recuadros, `\fechafirma`).
 
 La página sigue las medidas del «oficio» del
 [Manual de identidad corporativa de la Universidad de Zaragoza](https://gic.unizar.es/sites/gic/files/identidadCorporativa/manual-completo-1474.pdf)
@@ -36,8 +44,15 @@ La página sigue las medidas del «oficio» del
   [Usar Myriad Pro](#usar-myriad-pro)). Si no, Source Sans (paquete
   `sourcesans`), su pariente libre. Si tampoco está, Helvetica, y se avisa
   en el log.
-- **Color:** azul Pantone 653 (`#223D71`, color `azulUZ`) para títulos y
-  cabeceras de tabla.
+- **Color:** el azul del logo del Consejo (`#122562`, color `azulconsejo`) para
+  títulos, secciones y dirección; el rojo del logo (`#EE2722`, `rojoconsejo`) solo
+  para acentos y avisos. `azulUZ`, `DeleAzul` y `DeleRojo` quedan como alias.
+- **Cabecera estándar:** `\cabecera{Antetítulo}{Título}{Fecha}`; secciones sin
+  numerar.
+- **Recuadros:** `recuadronota` (azul), `recuadroaviso` (rojo) y
+  `recuadroaclaracion` (gris).
+- **Firma:** «a fecha de la firma electrónica» (`\fechafirma`) y el nombre del
+  firmante en negrita.
 - No se incluye el complemento «unizar.es», porque los documentos son del
   Consejo y no de la Universidad.
 

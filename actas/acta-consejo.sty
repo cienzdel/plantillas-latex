@@ -1,13 +1,14 @@
 % acta-consejo.sty
-% Estilo de los documentos del Consejo de Estudiantes (antes Delegación de
-% Estudiantes) de la Facultad de Ciencias (Unizar). Replica la maquetación de las actas de Word de
-% 2024-25: fondo con logo y escudo, asistencia en una columna estrecha a la
-% izquierda mientras dura y, después, texto a ancho completo.
+% Estilo de las actas, convocatorias, resoluciones y certificados del Consejo de
+% Estudiantes de la Facultad de Ciencias (Unizar). Página «oficio» del Manual de
+% identidad de la Universidad, adaptada al Consejo (ver identidad/MIC.pdf), con la
+% asistencia en una columna estrecha a la izquierda mientras dura y, después,
+% texto a ancho completo.
 %
 % No se toca al redactar un acta: el contenido va en acta.tex y los datos
 % fijos (órgano, firmante, borrador) en config.tex.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{acta-consejo}[2026/11/04 Documentos del Consejo de Estudiantes de Ciencias]
+\ProvidesPackage{acta-consejo}[2026/11/28 Documentos del Consejo de Estudiantes de Ciencias]
 
 % ---------------------------------------------------------------- Básico
 \RequirePackage{iftex}
@@ -32,6 +33,7 @@
 \RequirePackage{enumitem}
 \RequirePackage{ragged2e}
 \RequirePackage{needspace}
+\RequirePackage[most]{tcolorbox}
 
 % ---------------------------------------------------------------- Fuente
 % El Manual de identidad usa Myriad Pro, que es de pago y no va en el
@@ -86,17 +88,50 @@
 \clubpenalty=1000
 \widowpenalty=1000
 
-% ---------------------------------------------------------------- Colores
-% Azul corporativo: Pantone 653 (RGB 34,61,113; #223D71), del Manual de
-% identidad. El rojo y el azul oscuro son los del logo del Consejo.
-\definecolor{azulUZ}{HTML}{223D71}
+% ---------------------------------------------------------------- Identidad (MIC)
+% Bloque común a acta-consejo.sty y estilo-consejo.tex: si cambias algo aquí,
+% cámbialo en los dos (ver identidad/MIC.pdf).
+% Colores corporativos: los del logo del Consejo.
+%   azulconsejo #122562 (títulos, cabeceras, dirección, enlaces)
+%   rojoconsejo #EE2722 (solo acentos y avisos; nunca texto corrido)
+% DeleAzul, DeleRojo y azulUZ se mantienen como alias para documentos antiguos.
 \definecolor{azulconsejo}{HTML}{122562}
 \definecolor{rojoconsejo}{HTML}{EE2722}
+\colorlet{DeleAzul}{azulconsejo}
+\colorlet{DeleRojo}{rojoconsejo}
+\colorlet{azulUZ}{azulconsejo}
+\definecolor{grisconsejo}{HTML}{4A4F5C}
+% Cabecera estándar de los documentos:
+%   \cabecera{ANTETÍTULO}{Título\\ en una o dos líneas}{Fecha o estado}
+\providecommand{\cabecera}[3]{%
+  \par{\setlength{\parskip}{0pt}\noindent{\fontsize{10.5}{13}\selectfont\color{azulconsejo!80}\MakeUppercase{#1}\par}%
+  \vspace{4pt}\noindent{\color{azulconsejo}\fontsize{20}{24}\selectfont\bfseries #2\par}%
+  \vspace{6pt}\noindent{\fontsize{10.5}{13}\selectfont #3\par}%
+  \vspace{4pt}\noindent{\color{azulconsejo!50}\rule{\linewidth}{0.6pt}}\par}\vspace{6pt}}
+% Recuadros tipo:
+%   recuadronota        azul claro: explicaciones, notas para quien lee
+%   recuadroaviso       rojo: lo que no se puede pasar por alto
+%   recuadroaclaracion  gris: aclaraciones de Secretaría, contexto normativo
+\newtcolorbox{recuadronota}{enhanced, breakable, colback=azulconsejo!4, colframe=azulconsejo!50,
+  boxrule=0.4pt, arc=1.5mm, left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+  fontupper=\small, before upper={\setlength{\parskip}{4pt}}, before skip=6pt, after skip=8pt}
+\newtcolorbox{recuadroaviso}{enhanced, breakable, colback=rojoconsejo!7, colframe=rojoconsejo,
+  boxrule=1.2pt, arc=1.5mm, left=4mm, right=4mm, top=3mm, bottom=3mm,
+  before upper={\setlength{\parskip}{6pt}}, before skip=10pt, after skip=14pt}
+\newtcolorbox{recuadroaclaracion}{enhanced, breakable, colback=black!3, colframe=black!35,
+  boxrule=0.4pt, arc=1.5mm, left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+  fontupper=\small, before upper={\setlength{\parskip}{4pt}}, before skip=4pt, after skip=10pt}
+% Euro: con pdfLaTeX la fuente no siempre trae el glifo.
+\ifPDFTeX
+  \IfFileExists{eurosym.sty}{\RequirePackage[gen]{eurosym}\DeclareUnicodeCharacter{20AC}{\euro}}{}
+\fi
+% Fórmula de firma por defecto (documentos que se firman electrónicamente).
+\providecommand{\fechafirma}{a fecha de la firma electrónica}
 
 % ---------------------------------------------------------------- Fondo y BORRADOR
 % \logoacta: logotipo del Consejo (Anexo del Reglamento).
 % \selloacta: sello de la Facultad de Ciencias recortado según el Manual
-%   (los 2/3 superiores izquierdos) y tramado al 10 % del Pantone 653.
+%   (los 2/3 superiores izquierdos) y tramado al 10 %.
 % \direccionacta: bloque de dirección del margen inferior izquierdo.
 \newif\ifborrador
 \borradortrue
@@ -116,7 +151,7 @@
     % Dirección: a 15 mm del borde izquierdo y del inferior.
     \put(\LenToUnit{15mm},\LenToUnit{15mm}){\makebox(0,0)[bl]{%
       \parbox[b]{60mm}{\raggedright\fontsize{6.5}{8}\selectfont
-        \color{azulUZ}\direccionacta}}}}%
+        \color{azulconsejo}\direccionacta}}}}%
   \AtPageUpperLeft{%
     % Logotipo: 60 mm de ancho, a 10 mm del borde izquierdo y 25 mm del superior.
     \put(\LenToUnit{10mm},\LenToUnit{-25mm}){\makebox(0,0)[tl]{%
@@ -125,7 +160,7 @@
 % Marca BORRADOR por encima del contenido, semitransparente para que se lea el texto.
 \AddToShipoutPictureFG{%
   \ifborrador
-    \AtPageCenter{\makebox(0,0){\tikz\node[rotate=54.7, opacity=0.07, inner sep=0pt]{%
+    \AtPageCenter{\makebox(0,0){\tikz\node[rotate=54.7, opacity=0.07, text=azulconsejo, inner sep=0pt]{%
       \resizebox{760bp}{!}{\bfseries BORRADOR}};}}%
   \fi}
 
@@ -155,6 +190,8 @@
 
 % ---------------------------------------------------------------- Marca de dudas
 \newcommand{\PENDIENTE}[1][PENDIENTE]{{\textbf{\textcolor{red}{\scshape #1}}}}
+% Alias que usa la skill de actas: \MIRASNATI[duda].
+\providecommand{\MIRASNATI}{\PENDIENTE}
 
 % ---------------------------------------------------------------- Asistencia
 % \begin{paracol}{2}
@@ -201,11 +238,12 @@
 \setlist[enumerate]{leftmargin=36pt,nosep,topsep=0pt}
 
 % ---------------------------------------------------------------- Cierre y firma
-% \cierre{14:11} -> «Sin ningún otro tema que tratar, a las 14:11 se levanta la sesión.»
+% \cierre{14:11} -> «Sin ningún otro tema que tratar, a las 14:11 se levanta la sesión.
+%   Y para que surta los efectos oportunos, así lo firmo a fecha de la firma electrónica, doy fe.»
 \newcommand{\cierre}[1]{%
-  \par\Needspace{9\baselineskip}Sin ningún otro tema que tratar, a las #1 se levanta la sesión.\par
-  Y para que surta los efectos oportunos, así lo firmo, doy fe,\par}
-% Hueco para la firma digital (AutoFirma / Acrobat) sobre nombre y cargo.
+  \par\Needspace{15\baselineskip}Sin ningún otro tema que tratar, a las #1 se levanta la sesión.\par
+  Y para que surta los efectos oportunos, así lo firmo \fechafirma, doy fe.\par}
+% Hueco para la firma digital (AutoFirma / Acrobat) sobre nombre (en negrita) y cargo.
 \newlength{\huecofirma}
 \setlength{\huecofirma}{2.6cm}
 \newcommand{\firma}{%

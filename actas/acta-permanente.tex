@@ -1,0 +1,45 @@
+% !TEX program = lualatex
+% acta-permanente.tex: acta-resumen de una reunión de la Comisión Permanente.
+% Misma página que el acta de Pleno, pero con la cabecera estándar del MIC y un
+% bloque de puntos clave (las actas de Pleno van sin título ni resumen).
+% Ejemplo con nombres inventados.
+\documentclass[11pt,a4paper]{article}
+\usepackage{acta-consejo}
+\input{config}
+
+\begin{document}
+
+\cabecera{Acta · Comisión Permanente}{Reunión ordinaria de la Comisión Permanente}{1 de enero de 2099}
+
+{\bfseries Puntos clave}
+{\small\begin{itemize}
+  \item \textbf{Tema:} acuerdo o decisión en una frase.
+  \item \textbf{Otro tema:} plazo o cifra importante.
+\end{itemize}\par}
+\vspace{2pt}
+
+\begin{paracol}{2}
+\begin{asistencia}
+\grupo{Comisión Permanente}
+\asis[Presidencia]{Lucía Ejemplo Pérez}
+\asis[Secretaría]{Mario Modelo Gil}
+\asis[Tesorería]{Nombre Apellidos}
+\end{asistencia}
+
+\switchcolumn
+El 1 de enero de 2099, iniciándose a las 10:30 en el despacho del Consejo, tuvo
+lugar la reunión ordinaria de la Comisión Permanente \delorgano{} de Ciencias
+del curso 2098-2099.
+
+\punto{Primer punto.}
+Se acuerda\ldots
+
+\end{paracol}
+
+\punto{Ruegos y preguntas.}
+No hay.
+
+\cierre{12:00}
+\firma
+
+\end{document}

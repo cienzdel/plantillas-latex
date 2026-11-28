@@ -1,15 +1,14 @@
 % !TEX program = lualatex
-% documento.tex: documento largo con el estilo del Reglamento (informes,
-% propuestas, comparativas). Ejemplo.
+% documento.tex: documento del Consejo (informes, propuestas, bases, guías,
+% avisos). Cabecera estándar y recuadros tipo del MIC (identidad/MIC.pdf). Ejemplo.
 \documentclass[a4paper,11pt]{article}
 
 \newcommand{\titulo}{Título del documento}
-\newcommand{\subtitulo}{Subtítulo opcional}
 \newcommand{\autor}{Consejo de Estudiantes de la Facultad de Ciencias}
-\newcommand{\fecha}{Enero de 2099}
 \newcommand{\piedepagina}{Título corto para el pie de página}
 
 \input{estilo-consejo}
+% \borradortrue  % marca BORRADOR encima del texto hasta que sea definitivo
 \usepackage[hidelinks]{hyperref}
 % Sin /OpenAction (pdfstartview vacío): con acciones en el PDF falla la firma.
 \hypersetup{pdftitle={\titulo}, pdfauthor={\autor}, pdflang={es-ES},
@@ -17,17 +16,26 @@
 
 \begin{document}
 
-\title{\bfseries\fontsize{21pt}{24pt}\selectfont \color{DeleAzul}\titulo\\[4pt]\textcolor{DarkGray3}{\fontsize{14pt}{16pt}\selectfont \subtitulo}}
-\author{\vspace{-0.5cm}\autor}
-\date{\vspace{-0.5cm}\small\fecha}
-\maketitle
-\thispagestyle{fancy}
+% Antetítulo (tipo de documento), título y fecha o estado.
+\cabecera{Propuesta del Consejo de Estudiantes}{Título del documento\\ en una o dos líneas}{Enero de 2099}
 
 \section{Primera sección}
 El logotipo, la dirección y el sello de la Facultad en fondo de agua los pone
 \texttt{estilo-consejo.tex} en todas las páginas, con las medidas del Manual de
-identidad corporativa de la Universidad. Para cambiar la dirección, redefine
-\verb|\direcciondoc|.
+identidad corporativa de la Universidad. Las secciones van sin numerar.
+
+\begin{recuadronota}
+\textbf{\color{azulconsejo}Nota.} Explicaciones para quien lee: contexto, opciones, por qué.
+\end{recuadronota}
+
+\begin{recuadroaviso}
+{\color{rojoconsejo}\bfseries Aviso}\par
+Lo que no se puede pasar por alto (p. ej., a quién se entrega una llave).
+\end{recuadroaviso}
+
+\begin{recuadroaclaracion}
+\textbf{Aclaración.} Contexto normativo o aclaraciones de Secretaría.
+\end{recuadroaclaracion}
 
 \subsection{Una tabla}
 \begin{tabularx}{\linewidth}{lX}
