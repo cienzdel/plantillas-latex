@@ -50,7 +50,7 @@ Fuente: \archivo{identidad/MIC.tex} del repositorio \url{https://github.com/cien
 % =====================================================================
 \section{2. Logo}
 
-El logo es el que fija el Anexo del Reglamento del Consejo (logo definitivo, de noviembre de 2026). Los maestros y todas las versiones generadas están en la carpeta \archivo{Cienzdel/06\_Identidad/Logo/} del Consejo (ver su \archivo{LEEME.md}); se regeneran con \archivo{generar\_logos.py} y no se editan a mano.
+El logo es el que fija el Anexo del Reglamento del Consejo (logo definitivo, de noviembre de 2026). Se usa siempre a partir de los archivos maestros del Consejo, en las versiones de abajo (en PDF, SVG y PNG); no se redibuja ni se edita a mano.
 
 \vspace{4pt}
 \noindent
@@ -78,11 +78,11 @@ El logo es el que fija el Anexo del Reglamento del Consejo (logo definitivo, de 
 
 \subsection{Qué versión usar}
 \begin{itemize}
-  \item \textbf{Documentos e impresión:} \archivo{completo/pdf/logo\_consejo.pdf}; si falta sitio, el reducido.
-  \item \textbf{Web, Word, presentaciones:} \archivo{completo/png} o \archivo{completo/svg}.
-  \item \textbf{Fondos azules u oscuros:} versiones \archivo{\_blanco} o \archivo{\_fondo\_azul} / \archivo{\_fondo\_oscuro}.
-  \item \textbf{Una tinta} (sellos, grabados, serigrafía de una tinta): \archivo{\_azul} o \archivo{\_negro}.
-  \item \textbf{Foto de perfil} (Gmail, Instagram, WhatsApp, GitHub): \archivo{perfil/}\allowbreak\archivo{perfil\_completo\_fondo\_azul\_cuadrado.png}.
+  \item \textbf{Documentos e impresión:} versión completa en color, en PDF; si falta sitio, el reducido.
+  \item \textbf{Web, Word, presentaciones:} versión completa en PNG o SVG.
+  \item \textbf{Fondos azules u oscuros:} versión en blanco, o las versiones con fondo azul u oscuro.
+  \item \textbf{Una tinta} (sellos, grabados, serigrafía de una tinta): versión azul o negra.
+  \item \textbf{Foto de perfil} (Gmail, Instagram, WhatsApp, GitHub): logo completo en blanco sobre fondo azul, en formato cuadrado (las plataformas lo recortan en círculo).
   \item \textbf{Merchandising:} el símbolo rojo («el infinito») puede usarse solo, en cualquier color, como en el kit del concurso de sudaderas.
 \end{itemize}
 
@@ -186,7 +186,7 @@ Mientras un documento no es definitivo lleva la marca BORRADOR \textbf{encima} d
   \item Fórmula por defecto: «\ldots se firma \fechafirma» (\verb|\fechafirma|); en las actas, «así lo firmo \fechafirma, doy fe».
   \item Bloque de firma centrado, con hueco para la firma digital, el \textbf{nombre en negrita} y el cargo debajo.
   \item El PDF que se firma no lleva acciones (sin \archivo{/OpenAction} ni JavaScript): con \archivo{hyperref}, \verb|pdfstartview={}| y \verb|pdfpagemode=UseNone|.
-  \item Lo que se publica no lleva datos personales innecesarios, como el DNI de otras personas o las respuestas de encuestas. Los correos institucionales (NIP@unizar.es) de quienes ejercen la representación sí se publican, para que el estudiantado pueda contactar con sus representantes. Que un documento firmado electrónicamente (p.\,ej., por la Secretaría) lleve en su certificado los datos de quien firma es normal y no impide publicarlo.
+  \item Lo que se publica no lleva datos personales innecesarios, como el DNI de otras personas o las respuestas de encuestas. Los correos institucionales (NIP@unizar.es) de quienes ejercen la representación son susceptibles de publicarse, para que el estudiantado pueda contactar con sus representantes. Que un documento firmado electrónicamente (p.\,ej., por la Secretaría) lleve en su certificado los datos de quien firma es normal y no impide publicarlo.
 \end{itemize}
 
 \subsection{Estilo del texto}
@@ -224,25 +224,13 @@ Se sigue la línea de las recomendaciones de la CRUE para un uso igualitario del
 \begin{itemize}
   \item \textbf{cienzdel.unizar.es} (Drupal) usa la plantilla de la Universidad: sus colores y tipografía no se tocan; el Consejo aporta el logo (cabecera e imágenes) y los contenidos.
   \item \textbf{Herramientas en GitHub Pages} (firma, correo, eventos): azul \archivo{\#122562} (variable \archivo{--azul}), azul claro \archivo{\#e9edf7} y el logo del Consejo en la cabecera.
-  \item \textbf{Iconos:} el favicon y los iconos de \archivo{Logo/favicon/}.
+  \item \textbf{Iconos:} el favicon y los iconos de aplicación se hacen con el logo reducido.
 \end{itemize}
 
 % =====================================================================
-\Needspace{12\baselineskip}
-\section{7. Carteles}
-El modelo es el cartel «Adiós al boletín diario» (\archivo{Cienzdel/07\_Web\_y\_comunicacion/}\allowbreak\archivo{Boletin/boletin\_poster.tex}, LuaLaTeX). Un cartel es una sola hoja A4 pensada también para pasarse como imagen por WhatsApp:
+\section{7. Pendiente}
 \begin{itemize}
-  \item \textbf{Cabecera:} logo completo arriba a la izquierda; a la derecha, el título muy grande en negrita azul y una entradilla en gris; debajo, una línea roja fina.
-  \item \textbf{Cajas:} fondo blanco, borde azul claro y esquinas redondeadas; la caja principal, con borde azul y una franja roja a la izquierda. Un caso especial o un problema frecuente puede ir en una caja ámbar (\archivo{\#FFF1D6} con texto \archivo{\#8A5A00}).
-  \item \textbf{Pasos numerados} con el número en blanco sobre un recuadro azul; menús y botones entre comillas y en negrita, separados por \textcolor{rojoconsejo}{\textbf{›}}; lo que hay que escribir, en monoespaciada sobre azul claro.
-  \item \textbf{Iconos} de Font Awesome en los títulos de las cajas y un \textbf{código QR} a la página de la web con la explicación completa.
-  \item \textbf{Pie:} línea azul y «Consejo de Estudiantes · Facultad de Ciencias · Universidad de Zaragoza», con el correo, Instagram y la web. Sello de la Facultad en fondo de agua abajo a la derecha.
-  \item \textbf{Salida:} el PDF y un PNG a 200 ppp para mensajería.
-\end{itemize}
-
-% =====================================================================
-\section{8. Pendiente}
-\begin{itemize}
+  \item \textbf{Carteles}.
   \item \textbf{Redes:} plantillas de publicaciones e historias de Instagram, nombre de la cuenta, portada de la comunidad de WhatsApp.
   \item \textbf{Merchandising y presentaciones}.
 \end{itemize}
